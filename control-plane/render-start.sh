@@ -4,8 +4,10 @@
 set -eu
 
 # The Blueprint passes the API's private address as host:port. The control
-# plane needs a full URL.
-if [ -z "${HINDSIGHT_CP_DATAPLANE_API_URL:-}" ] && [ -n "${HINDSIGHT_API_HOSTPORT:-}" ]; then
+# plane needs a full URL. The image sets HINDSIGHT_CP_DATAPLANE_API_URL to
+# http://localhost:8888 by default, so this overrides it whenever the
+# host:port is present.
+if [ -n "${HINDSIGHT_API_HOSTPORT:-}" ]; then
   export HINDSIGHT_CP_DATAPLANE_API_URL="http://${HINDSIGHT_API_HOSTPORT}"
 fi
 
